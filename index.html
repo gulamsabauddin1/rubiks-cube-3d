@@ -10,34 +10,106 @@
   <div class="app">
     <header class="topbar">
       <div class="title-group">
-        <h1>Rubik's Cube <span class="tag">3D</span></h1>
-        <p class="subtitle">Swipe a face to turn it &middot; Drag the background to look around</p>
+        <h1>Rubik's Cube <span class="tag" id="size-tag">3×3</span></h1>
+        <p class="subtitle" id="subtitle">Swipe a face to turn it · Drag the background to look around</p>
       </div>
-      <div class="stats">
-        <span class="badge" id="status">Ready</span>
-        <span class="counter">Moves <strong id="move-count">0</strong></span>
+
+      <div class="header-right">
+        <div class="records" id="records-panel">
+          <div class="records-head">
+            <span>🏆 Top 3 <small id="records-size">3×3</small></span>
+            <button class="icon-btn" id="clear-records" type="button" title="Clear saved times">✕</button>
+          </div>
+          <ol class="records-list" id="records-list"></ol>
+        </div>
+
+        <div class="size-picker" role="group" aria-label="Cube size">
+          <button class="size-btn" data-size="2" type="button">2×2</button>
+          <button class="size-btn active" data-size="3" type="button">3×3</button>
+          <button class="size-btn" data-size="4" type="button">4×4</button>
+          <button class="size-btn" data-size="5" type="button">5×5</button>
+        </div>
       </div>
     </header>
+
+    <div class="toolbar">
+      <div class="mode-tabs" role="tablist" aria-label="Game mode">
+        <button class="mode-btn active" data-mode="practice" role="tab" aria-selected="true" type="button">🛠 Practice</button>
+        <button class="mode-btn" data-mode="solve" role="tab" aria-selected="false" type="button">⏱ Solve Mode</button>
+      </div>
+      <div class="hud">
+        <span class="badge" id="status">Ready</span>
+        <span class="counter">Moves <strong id="move-count">0</strong></span>
+        <span class="timer" id="timer" hidden>00:00.00</span>
+      </div>
+    </div>
 
     <main class="stage" id="stage">
       <canvas id="cube-container"></canvas>
       <div class="stage-tip" id="stage-tip">Swipe any colored square in the direction you want it to move</div>
       <div class="error" id="error" hidden></div>
+
+      <div class="celebration" id="celebration" hidden>
+        <div class="confetti" id="confetti"></div>
+        <div class="celebration-card">
+          <div class="trophy">🏆</div>
+          <h2 id="celebration-title">Solved!</h2>
+          <p class="celebration-time" id="celebration-time"></p>
+          <span class="pb-badge" id="pb-badge" hidden>✨ New Personal Best!</span>
+          <div class="celebration-actions">
+            <button class="btn btn-primary" id="celebration-primary" type="button">Next Scramble</button>
+            <button class="btn" id="celebration-secondary" type="button">Keep Practicing</button>
+          </div>
+        </div>
+      </div>
     </main>
 
     <section class="controls">
-      <div class="primary-actions">
-        <button id="scramble-btn" class="btn btn-scramble" type="button">&#8635; Scramble</button>
-        <button id="solve-btn" class="btn btn-solve" type="button">&#10003; Solve</button>
-        <button id="reset-btn" class="btn btn-ghost" type="button">Reset</button>
+      <div class="primary-actions" id="practice-actions">
+        <button id="scramble-btn" class="btn btn-scramble" type="button">🔀 Scramble</button>
+        <button id="solve-btn" class="btn btn-solve" type="button">✨ Auto Solve</button>
+        <button id="reset-btn" class="btn" type="button">↺ Reset</button>
+        <button id="undo-btn" class="btn btn-small" type="button">↶ Undo</button>
+        <button id="redo-btn" class="btn btn-small" type="button">↷ Redo</button>
+        <button id="quick-test-btn" class="btn btn-test" type="button">⏱ Quick Test</button>
       </div>
+
+      <div class="primary-actions" id="solve-actions" hidden>
+        <button id="ready-btn" class="btn btn-ready" type="button">✅ Ready — Start Timer</button>
+        <button id="new-scramble-btn" class="btn btn-scramble" type="button">🔀 New Scramble</button>
+        <button id="giveup-btn" class="btn" type="button">👁 Show Solution</button>
+        <button id="exit-attempt-btn" class="btn" type="button">← Practice</button>
+      </div>
+
+      <div class="turn-row">
+        <label class="select-label">Turn layer
+          <select id="layer-select" aria-label="Layer depth for face turns"></select>
+        </label>
+        <div class="face-buttons" id="face-buttons">
+          <button class="face-btn" data-face="U" type="button" title="Up">U</button>
+          <button class="face-btn" data-face="D" type="button" title="Down">D</button>
+          <button class="face-btn" data-face="L" type="button" title="Left">L</button>
+          <button class="face-btn" data-face="R" type="button" title="Right">R</button>
+          <button class="face-btn" data-face="F" type="button" title="Front">F</button>
+          <button class="face-btn" data-face="B" type="button" title="Back">B</button>
+          <button class="face-btn prime-btn" id="prime-toggle" type="button" title="Toggle reverse turns">'</button>
+        </div>
+        <label class="select-label">Scramble
+          <select id="scramble-length" aria-label="Scramble length">
+            <option value="short">Short</option>
+            <option value="normal" selected>Normal</option>
+            <option value="long">Long</option>
+          </select>
+        </label>
+      </div>
+
       <details class="help">
         <summary>How to play</summary>
         <ul>
-          <li><strong>Swipe on the cube</strong> — drag any sticker left, right, up or down to turn that row or column. Middle rows work too.</li>
-          <li><strong>Drag the background</strong> — rotate your view to see the other sides. Scroll or pinch to zoom.</li>
-          <li><strong>Scramble</strong> mixes the cube with 22 animated turns; <strong>Solve</strong> animates the exact reverse moves back to solved.</li>
-          <li>On a keyboard: U D L R F B turn faces (hold Shift for the opposite direction), Space scrambles, Enter solves.</li>
+          <li><strong>Swipe on any sticker</strong> to turn that row or column — including inner slices on 4×4 and 5×5. <strong>Drag the background</strong> to rotate your view; scroll or pinch to zoom.</li>
+          <li><strong>Practice mode</strong>: Scramble (Short / Normal / Long), Auto Solve (reverses your moves), Reset, Undo / Redo, and <strong>Quick Test</strong> — a timed solve check without leaving Practice.</li>
+          <li><strong>Solve mode</strong>: the cube is scrambled for you. Study it, press <strong>Ready</strong> to start the timer, then solve it by hand. Your <strong>Top 3 fastest solves</strong> for each size appear in the top-right corner.</li>
+          <li><strong>Buttons &amp; keyboard</strong>: choose a layer depth, then tap U D L R F B (or press those keys; hold Shift or toggle <strong>'</strong> for the opposite direction). Space = Scramble / Ready, Enter = Auto Solve / Ready.</li>
         </ul>
       </details>
     </section>
