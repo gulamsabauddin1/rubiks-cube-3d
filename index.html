@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>3D Rubik's Cube</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -11,7 +11,7 @@
     <header class="topbar">
       <div class="title-group">
         <h1>Rubik's Cube <span class="tag">3D</span></h1>
-        <p class="subtitle">Drag to rotate &middot; Scroll to zoom &middot; Keys U D L R F B (hold Shift for prime &prime;)</p>
+        <p class="subtitle">Swipe a face to turn it &middot; Drag the background to look around</p>
       </div>
       <div class="stats">
         <span class="badge" id="status">Ready</span>
@@ -21,21 +21,29 @@
 
     <main class="stage" id="stage">
       <canvas id="cube-container"></canvas>
+      <div class="stage-tip" id="stage-tip">Swipe any colored square in the direction you want it to move</div>
       <div class="error" id="error" hidden></div>
     </main>
 
     <section class="controls">
       <div class="primary-actions">
-        <button id="scramble-btn" class="btn btn-scramble" type="button">&#8635; Auto Scramble</button>
-        <button id="solve-btn" class="btn btn-solve" type="button">&#10003; Auto Solve</button>
+        <button id="scramble-btn" class="btn btn-scramble" type="button">&#8635; Scramble</button>
+        <button id="solve-btn" class="btn btn-solve" type="button">&#10003; Solve</button>
         <button id="reset-btn" class="btn btn-ghost" type="button">Reset</button>
       </div>
-      <div class="turn-pad" id="turn-pad" aria-label="Manual face turns"></div>
-      <p class="hint">Auto Scramble performs 22 animated random moves; Auto Solve replays the exact inverse sequence to bring the cube home.</p>
+      <details class="help">
+        <summary>How to play</summary>
+        <ul>
+          <li><strong>Swipe on the cube</strong> — drag any sticker left, right, up or down to turn that row or column. Middle rows work too.</li>
+          <li><strong>Drag the background</strong> — rotate your view to see the other sides. Scroll or pinch to zoom.</li>
+          <li><strong>Scramble</strong> mixes the cube with 22 animated turns; <strong>Solve</strong> animates the exact reverse moves back to solved.</li>
+          <li>On a keyboard: U D L R F B turn faces (hold Shift for the opposite direction), Space scrambles, Enter solves.</li>
+        </ul>
+      </details>
     </section>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
