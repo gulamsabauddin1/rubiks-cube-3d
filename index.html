@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Rubik's Cube</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-group">
+        <h1>Rubik's Cube <span class="tag">3D</span></h1>
+        <p class="subtitle">Drag to rotate &middot; Scroll to zoom &middot; Keys U D L R F B (hold Shift for prime &prime;)</p>
+      </div>
+      <div class="stats">
+        <span class="badge" id="status">Ready</span>
+        <span class="counter">Moves <strong id="move-count">0</strong></span>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <canvas id="cube-container"></canvas>
+      <div class="error" id="error" hidden></div>
+    </main>
+
+    <section class="controls">
+      <div class="primary-actions">
+        <button id="scramble-btn" class="btn btn-scramble" type="button">&#8635; Auto Scramble</button>
+        <button id="solve-btn" class="btn btn-solve" type="button">&#10003; Auto Solve</button>
+        <button id="reset-btn" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+      <div class="turn-pad" id="turn-pad" aria-label="Manual face turns"></div>
+      <p class="hint">Auto Scramble performs 22 animated random moves; Auto Solve replays the exact inverse sequence to bring the cube home.</p>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
