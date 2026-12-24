@@ -490,7 +490,9 @@
   function renderRecords() {
     const all = loadRecords();
     const key = n + 'x' + n;
-    const list = Array.isArray(all[key]) ? all[key].slice(0, 3) : [];
+    const list = Array.isArray(all[key])
+      ? all[key].slice().sort(function (a, b) { return a.ms - b.ms; }).slice(0, 3)
+      : [];
     recordsList.innerHTML = '';
     if (!list.length) {
       const li = document.createElement('li');
